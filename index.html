@@ -6,19 +6,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <meta name="description" content="HAMZA TECH — Independent Digital Studio">
-<title>HAMZA TECH | Digital Universe</title>
+<title>HAMZA TECH | Digital Universe V10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root{--bg:#080808;--gold:#d6b477;--cream:#f4f0e8;--muted:#999}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
 ::selection{background:var(--gold);color:#000}
-#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+
+/* V10 PROGRESS */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:10001;box-shadow:0 0 12px #d6b477}
+
+/* BACKGROUND */
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.45}
 .ambient{position:fixed;width:450px;height:450px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#d6b47717,transparent 70%);z-index:0;transform:translate(-50%,-50%);left:50%;top:50%}
 
 /* LOADER */
@@ -26,17 +32,18 @@ button{font:inherit;cursor:pointer}
 .loader.hide{opacity:0;visibility:hidden}
 .loader-content{text-align:center}
 .loader-logo{font-size:25px;letter-spacing:8px}
-.loader-logo span,.logo span{color:var(--gold)}
+.loader-logo span,.logo span,.demo-brand span{color:var(--gold)}
 .loader-line{width:160px;height:2px;background:#292929;margin:25px auto;overflow:hidden}
 .loader-line:after{content:"";display:block;height:100%;background:var(--gold);animation:loading 1.6s ease}
-@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes loading{to{transform:translateX(0)}from{transform:translateX(-100%)}}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;z-index:1000;background:#080808d9;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff12}
+/* NAVIGATION */
+nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;z-index:1000;background:#080808d9;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff12;transition:.3s}
+nav.scrolled{height:70px;background:#080808f2}
 .logo{font-size:20px;font-weight:700;letter-spacing:3px}
 .nav-links{display:flex;align-items:center;gap:30px}
 .nav-links a{color:#aaa;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
-.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
 .nav-cta{border:1px solid var(--gold);padding:13px 20px;color:var(--gold)!important}
 .menu{display:none;background:none;border:0;color:white;font-size:26px}
 
@@ -63,7 +70,7 @@ nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex
 @keyframes ringMove{to{transform:rotateY(430deg) rotateX(25deg)}}
 .hero-bottom{position:absolute;bottom:35px;left:10%;right:10%;display:flex;justify-content:space-between;color:#999;font-size:9px;letter-spacing:3px;z-index:3}
 
-/* SECTIONS */
+/* GENERAL SECTIONS */
 section{padding:120px 9%;position:relative;z-index:1}
 .label{color:var(--gold);font-size:10px;letter-spacing:5px;margin-bottom:25px}
 .heading{font:500 clamp(42px,6vw,78px)/1.1 'Playfair Display',serif}
@@ -77,8 +84,10 @@ section{padding:120px 9%;position:relative;z-index:1}
 /* SERVICES */
 .services{background:#11100e}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
-.service{min-height:300px;padding:40px 30px;border:1px solid #ffffff1c;position:relative;overflow:hidden;transition:.4s}
-.service:hover{border-color:var(--gold);background:#ffffff08;transform:translateY(-5px)}
+.service{min-height:300px;padding:40px 30px;border:1px solid #ffffff1c;position:relative;overflow:hidden;transition:border-color .4s,background .4s,transform .2s;transform-style:preserve-3d}
+.service:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#d6b47712;right:-100px;bottom:-100px;transition:.5s}
+.service:hover{border-color:var(--gold);background:#ffffff08}
+.service:hover:after{transform:scale(2)}
 .service small{color:var(--gold);letter-spacing:3px}
 .service h3{font:30px 'Playfair Display',serif;margin:55px 0 18px}
 .service p{color:#999;font-size:13px;line-height:2}
@@ -87,6 +96,7 @@ section{padding:120px 9%;position:relative;z-index:1}
 /* PROJECTS */
 .project-heading{display:flex;justify-content:space-between;align-items:end;gap:25px}
 .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px 25px;margin-top:60px}
+.project{transform-style:preserve-3d;transition:transform .2s}
 .project-image{height:410px;overflow:hidden;background:#17140f;border:1px solid #ffffff17}
 .project-image img{width:100%;height:100%;object-fit:cover;transition:1s}
 .project:hover img{transform:scale(1.09)}
@@ -117,14 +127,22 @@ section{padding:120px 9%;position:relative;z-index:1}
 .contact h2{font:500 clamp(50px,9vw,105px)/1.05 'Playfair Display',serif;margin-bottom:30px}
 .contact p{color:#999;margin-bottom:35px}
 footer{position:relative;z-index:1;padding:40px 8%;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#999;font-size:10px;letter-spacing:2px}
-.reveal{opacity:0;transform:translateY(35px);transition:.8s}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .delay1{transition-delay:.15s}
 .delay2{transition-delay:.3s}
 
 /* WHATSAPP */
-.whatsapp{position:fixed;right:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:#20c66b;color:white;display:grid;place-items:center;font-size:28px;z-index:2000;box-shadow:0 5px 30px #20c66b55}
+.whatsapp{position:fixed;right:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:#20c66b;color:white;display:grid;place-items:center;font-size:28px;z-index:2000;box-shadow:0 5px 30px #20c66b55;transition:.3s}
+.whatsapp:hover{transform:scale(1.1) translateY(-5px)}
 .whatsapp svg{width:29px;height:29px;fill:white}
+
+/* BACK TO TOP */
+.top-button{position:fixed;right:29px;bottom:96px;width:43px;height:43px;border:1px solid #d6b47788;background:#080808;color:var(--gold);z-index:1900;opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s}
+.top-button.show{opacity:1;visibility:visible;transform:translateY(0)}
+.top-button:hover{background:var(--gold);color:#080808}
 
 /* FULL SCREEN PROJECT */
 .project-page{position:fixed;inset:0;z-index:6000;background:#080808;overflow-y:auto;display:none;animation:pageIn .4s ease}
@@ -134,7 +152,6 @@ footer{position:relative;z-index:1;padding:40px 8%;border-top:1px solid #ffffff2
 .back-btn{border:1px solid var(--gold);color:var(--gold);background:transparent;padding:13px 18px;font-size:10px;letter-spacing:2px;transition:.3s}
 .back-btn:hover{background:var(--gold);color:#080808}
 .demo-brand{font-size:17px;letter-spacing:3px;font-weight:700}
-.demo-brand span{color:var(--gold)}
 .demo-hero{min-height:75vh;padding:100px 9%;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;background-size:cover;background-position:center}
 .demo-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#0808089c,#080808c9)}
 .demo-hero-content{position:relative;max-width:800px}
@@ -147,276 +164,438 @@ footer{position:relative;z-index:1;padding:40px 8%;border-top:1px solid #ffffff2
 .demo-section h2 em{color:var(--gold)}
 .demo-section p{color:#aaa;line-height:2;font-size:14px;max-width:700px}
 .demo-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:45px}
-.demo-card{padding:35px 25px;border:1px solid #ffffff20;background:#ffffff05}
+.demo-card{padding:35px 25px;border:1px solid #ffffff20;background:#ffffff05;transition:.3s}
+.demo-card:hover{border-color:var(--gold);transform:translateY(-6px)}
 .demo-card small{color:var(--gold);letter-spacing:3px}
 .demo-card h3{font:25px 'Playfair Display',serif;margin:20px 0}
 .demo-card p{font-size:12px}
-.demo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:35px}
-.demo-gallery img{width:100%;height:300px;object-fit:cover}
 .demo-cta{text-align:center;background:#17140f}
+.demo-cta p{margin:auto}
 .demo-footer{padding:35px 8%;border-top:1px solid #ffffff20;color:#999;font-size:10px;letter-spacing:2px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 /* RESPONSIVE */
 @media(max-width:850px){
-nav{height:75px;padding:0 6%}
-.menu{display:block}
-.nav-links{display:none;position:absolute;top:75px;left:0;width:100%;padding:35px;background:#11100e;flex-direction:column;gap:28px}
-.nav-links.open{display:flex}
-.hero{min-height:800px;padding:140px 7% 120px}
-.hero h1{letter-spacing:-2px}
-.scene{right:-90px;transform:translateY(-50%) scale(.65);opacity:.45}
-.hero-bottom{left:7%;right:7%;font-size:8px}
-section{padding:85px 7%}
-.intro,.about{grid-template-columns:1fr;gap:35px}
-.service-grid,.project-grid{grid-template-columns:1fr}
-.project-image{height:320px}
-.about-image{height:380px}
-.project-heading{flex-direction:column;align-items:start}
-.stats{grid-template-columns:1fr}
-.stat{border-right:0;border-bottom:1px solid #ffffff20}
-footer{flex-direction:column;text-align:center}
-.demo-columns{grid-template-columns:1fr}
-.demo-gallery{grid-template-columns:1fr}
-.demo-gallery img{height:250px}
-.project-nav{padding:0 5%;height:70px}
-.back-btn{padding:11px 12px;font-size:9px}
+ nav{height:75px;padding:0 6%}
+ .menu{display:block}
+ .nav-links{display:none;position:absolute;top:75px;left:0;width:100%;padding:35px;background:#11100e;flex-direction:column;gap:28px}
+ .nav-links.open{display:flex}
+ .hero{min-height:800px;padding:140px 7% 120px}
+ .hero h1{letter-spacing:-2px}
+ .scene{right:-90px;transform:translateY(-50%) scale(.65);opacity:.45}
+ .hero-bottom{left:7%;right:7%;font-size:8px;gap:12px}
+ section{padding:85px 7%}
+ .intro,.about{grid-template-columns:1fr;gap:35px}
+ .service-grid,.project-grid{grid-template-columns:1fr}
+ .project-image{height:320px}
+ .about-image{height:380px}
+ .project-heading{flex-direction:column;align-items:start}
+ .stats{grid-template-columns:1fr}
+ .stat{border-right:0;border-bottom:1px solid #ffffff20}
+ footer{flex-direction:column;text-align:center}
+ .demo-columns{grid-template-columns:1fr}
+ .project-nav{padding:0 5%;height:70px}
+ .back-btn{padding:11px 12px;font-size:9px}
+ .demo-section{padding:65px 7%}
+}
+@media(max-width:480px){
+ .hero h1{font-size:64px}
+ .hero-desc{font-size:13px}
+ .hero-bottom span:last-child{display:none}
+ .project-info h3{font-size:23px}
+ .project-info span{font-size:8px}
+ .whatsapp{right:17px;bottom:17px}
+ .top-button{right:24px;bottom:85px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.reveal{opacity:1;transform:none}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
+<div class="progress" id="progress"></div>
+
 <div class="loader" id="loader">
-  <div class="loader-content">
-    <div class="loader-logo">HAMZA<span>.</span>TECH</div>
-    <div class="loader-line"></div>
-  </div>
+ <div class="loader-content">
+  <div class="loader-logo">HAMZA<span>.</span>TECH</div>
+  <div class="loader-line"></div>
+ </div>
 </div>
+
 <canvas id="particles"></canvas>
 <div class="ambient" id="ambient"></div>
 
-<nav>
-  <a href="#home" class="logo">HAMZA<span>.</span>TECH</a>
-  <button class="menu" id="menu" aria-label="Open menu">☰</button>
-  <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a><a href="#about">About</a>
-    <a href="#services">Services</a><a href="#work">Projects</a>
-    <a href="#contact" class="nav-cta">Let's Talk ↗</a>
-  </div>
+<nav id="navbar">
+ <a href="#home" class="logo">HAMZA<span>.</span>TECH</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+ <div class="nav-links" id="navLinks">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#work">Projects</a>
+  <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+ </div>
 </nav>
 
 <header class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="scene" aria-hidden="true">
-    <div class="orbital"><div class="sphere"></div><div class="ring"></div><div class="ring two"></div><div class="ring three"></div></div>
+ <div class="hero-bg" id="heroBg"></div>
+ <div class="scene" aria-hidden="true">
+  <div class="orbital">
+   <div class="sphere"></div>
+   <div class="ring"></div>
+   <div class="ring two"></div>
+   <div class="ring three"></div>
   </div>
-  <div class="hero-content" id="heroContent">
-    <div class="eyebrow">INDEPENDENT DIGITAL STUDIO — 2026</div>
-    <h1>Beyond<br><em>Digital.</em><br>Beyond Limits.</h1>
-    <p class="hero-desc">We transform ambitious ideas into extraordinary digital experiences. Where creativity meets technology, something remarkable begins.</p>
-    <div class="buttons">
-      <a href="#work" class="btn">DISCOVER OUR WORK ↗</a>
-      <a href="#about" class="btn btn-outline">OUR PHILOSOPHY</a>
-    </div>
+ </div>
+ <div class="hero-content" id="heroContent">
+  <div class="eyebrow">INDEPENDENT DIGITAL STUDIO — 2026</div>
+  <h1>Beyond<br><em>Digital.</em><br>Beyond Limits.</h1>
+  <p class="hero-desc">We transform ambitious ideas into extraordinary digital experiences. Where creativity meets technology, something remarkable begins.</p>
+  <div class="buttons">
+   <a href="#work" class="btn">DISCOVER OUR WORK ↗</a>
+   <a href="#about" class="btn btn-outline">OUR PHILOSOPHY</a>
   </div>
-  <div class="hero-bottom"><span>HAMZA TECH — CREATIVE STUDIO</span><span>SCROLL TO EXPLORE ↓</span><span>01 / 06</span></div>
+ </div>
+ <div class="hero-bottom">
+  <span>HAMZA TECH — CREATIVE STUDIO</span>
+  <span>SCROLL TO EXPLORE ↓</span>
+  <span>01 / 06</span>
+ </div>
 </header>
 
 <section class="intro reveal" id="about">
-  <div><div class="label">01 — OUR PHILOSOPHY</div><h2 class="heading">Not just digital.<br><em>Extraordinary.</em></h2></div>
-  <p class="description">We believe every digital experience should have a purpose, a personality and a lasting impression. Hamza Tech brings design and technology together to create something different.</p>
+ <div>
+  <div class="label">01 — OUR PHILOSOPHY</div>
+  <h2 class="heading">Not just digital.<br><em>Extraordinary.</em></h2>
+ </div>
+ <p class="description">We believe every digital experience should have a purpose, a personality and a lasting impression. Hamza Tech brings design and technology together to create something different.</p>
 </section>
 
-<div class="marquee"><div class="marquee-track">
+<div class="marquee">
+ <div class="marquee-track">
   <span>CREATIVITY ✦ INNOVATION ✦ DESIGN ✦ TECHNOLOGY ✦ </span>
   <span>CREATIVITY ✦ INNOVATION ✦ DESIGN ✦ TECHNOLOGY ✦ </span>
-</div></div>
+ </div>
+</div>
 
 <section class="services" id="services">
-  <div class="reveal"><div class="label">02 — OUR EXPERTISE</div><h2 class="heading">Ideas into <em>experiences.</em></h2></div>
-  <div class="service-grid">
-    <article class="service reveal"><span class="service-number">↗</span><small>01 / CREATIVE</small><h3>Digital Design</h3><p>Premium interfaces, beautiful visual systems and distinctive digital identities.</p></article>
-    <article class="service reveal delay1"><span class="service-number">↗</span><small>02 / DEVELOPMENT</small><h3>Web Development</h3><p>Modern responsive websites with performance, simplicity and precision.</p></article>
-    <article class="service reveal delay2"><span class="service-number">↗</span><small>03 / MOTION</small><h3>Motion & 3D</h3><p>Immersive interactions, animated elements and engaging visual experiences.</p></article>
-  </div>
+ <div class="reveal">
+  <div class="label">02 — OUR EXPERTISE</div>
+  <h2 class="heading">Ideas into <em>experiences.</em></h2>
+ </div>
+ <div class="service-grid">
+  <article class="service reveal">
+   <span class="service-number">↗</span>
+   <small>01 / CREATIVE</small>
+   <h3>Digital Design</h3>
+   <p>Premium interfaces, beautiful visual systems and distinctive digital identities.</p>
+  </article>
+  <article class="service reveal delay1">
+   <span class="service-number">↗</span>
+   <small>02 / DEVELOPMENT</small>
+   <h3>Web Development</h3>
+   <p>Modern responsive websites with performance, simplicity and precision.</p>
+  </article>
+  <article class="service reveal delay2">
+   <span class="service-number">↗</span>
+   <small>03 / MOTION</small>
+   <h3>Motion & 3D</h3>
+   <p>Immersive interactions, animated elements and engaging visual experiences.</p>
+  </article>
+ </div>
 </section>
 
 <section id="work">
-  <div class="project-heading reveal">
-    <div><div class="label">03 — SELECTED CONCEPTS</div><h2 class="heading">A world of <em>possibilities.</em></h2></div>
-    <p class="description">Four creative directions. One digital vision.</p>
+ <div class="project-heading reveal">
+  <div>
+   <div class="label">03 — SELECTED CONCEPTS</div>
+   <h2 class="heading">A world of <em>possibilities.</em></h2>
   </div>
-  <div class="project-grid">
-    <article class="project reveal">
-      <div class="project-image"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Luxury fashion" loading="lazy"></div>
-      <div class="project-info"><h3>Maison Luxe</h3><span>01 / FASHION</span></div>
-      <p class="project-desc">A refined digital storefront concept for a luxury fashion house.</p>
-      <button class="demo-btn" data-project="fashion">OPEN PROJECT ↗</button>
-    </article>
-    <article class="project reveal delay1">
-      <div class="project-image"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85" alt="Modern cafe" loading="lazy"></div>
-      <div class="project-info"><h3>Atelier Café</h3><span>02 / HOSPITALITY</span></div>
-      <p class="project-desc">A warm and modern website concept for a premium coffee destination.</p>
-      <button class="demo-btn" data-project="cafe">OPEN PROJECT ↗</button>
-    </article>
-    <article class="project reveal">
-      <div class="project-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Interior design" loading="lazy"></div>
-      <div class="project-info"><h3>Forma Living</h3><span>03 / INTERIOR</span></div>
-      <p class="project-desc">An elegant portfolio concept for architecture and interior design.</p>
-      <button class="demo-btn" data-project="interior">OPEN PROJECT ↗</button>
-    </article>
-    <article class="project reveal delay1">
-      <div class="project-image"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" alt="Creative workspace" loading="lazy"></div>
-      <div class="project-info"><h3>Nova Studio</h3><span>04 / CREATIVE</span></div>
-      <p class="project-desc">A bold digital identity concept for a modern creative agency.</p>
-      <button class="demo-btn" data-project="studio">OPEN PROJECT ↗</button>
-    </article>
-  </div>
-  <p class="demo-note">PERSONAL CONCEPT PROJECTS — DEMONSTRATION DESIGNS, NOT CLIENT WORK.</p>
+  <p class="description">Four creative directions. One digital vision.</p>
+ </div>
+
+ <div class="project-grid">
+  <article class="project reveal">
+   <div class="project-image"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Luxury fashion" loading="lazy"></div>
+   <div class="project-info"><h3>Maison Luxe</h3><span>01 / FASHION</span></div>
+   <p class="project-desc">A refined digital storefront concept for a luxury fashion house.</p>
+   <button class="demo-btn" data-project="fashion">OPEN PROJECT ↗</button>
+  </article>
+
+  <article class="project reveal delay1">
+   <div class="project-image"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85" alt="Modern cafe" loading="lazy"></div>
+   <div class="project-info"><h3>Atelier Café</h3><span>02 / HOSPITALITY</span></div>
+   <p class="project-desc">A warm and modern website concept for a premium coffee destination.</p>
+   <button class="demo-btn" data-project="cafe">OPEN PROJECT ↗</button>
+  </article>
+
+  <article class="project reveal">
+   <div class="project-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Interior design" loading="lazy"></div>
+   <div class="project-info"><h3>Forma Living</h3><span>03 / INTERIOR</span></div>
+   <p class="project-desc">An elegant portfolio concept for architecture and interior design.</p>
+   <button class="demo-btn" data-project="interior">OPEN PROJECT ↗</button>
+  </article>
+
+  <article class="project reveal delay1">
+   <div class="project-image"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" alt="Creative workspace" loading="lazy"></div>
+   <div class="project-info"><h3>Nova Studio</h3><span>04 / CREATIVE</span></div>
+   <p class="project-desc">A bold digital identity concept for a modern creative agency.</p>
+   <button class="demo-btn" data-project="studio">OPEN PROJECT ↗</button>
+  </article>
+ </div>
+ <p class="demo-note">PERSONAL CONCEPT PROJECTS — DEMONSTRATION DESIGNS, NOT CLIENT WORK.</p>
 </section>
 
 <section class="about">
-  <div class="about-image reveal"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85" alt="Studio workspace" loading="lazy"></div>
-  <div class="about-copy reveal">
-    <div class="label">04 — ABOUT THE STUDIO</div><h2 class="heading">Built on ideas.<br>Driven by <em>vision.</em></h2>
-    <p class="description">We combine creative thinking with modern technology. Our goal is to make the digital world more beautiful, more useful and more memorable.</p>
-    <a href="#contact" class="btn">START A PROJECT ↗</a>
-  </div>
+ <div class="about-image reveal">
+  <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85" alt="Studio workspace" loading="lazy">
+ </div>
+ <div class="about-copy reveal">
+  <div class="label">04 — ABOUT THE STUDIO</div>
+  <h2 class="heading">Built on ideas.<br>Driven by <em>vision.</em></h2>
+  <p class="description">We combine creative thinking with modern technology. Our goal is to make the digital world more beautiful, more useful and more memorable.</p>
+  <a href="#contact" class="btn">START A PROJECT ↗</a>
+ </div>
 </section>
 
 <section class="stats reveal">
-  <div class="stat"><strong>01</strong><small>CREATIVE THINKING</small></div>
-  <div class="stat"><strong>∞</strong><small>NEW POSSIBILITIES</small></div>
-  <div class="stat"><strong>100%</strong><small>PASSION FOR DESIGN</small></div>
+ <div class="stat"><strong>01</strong><small>CREATIVE THINKING</small></div>
+ <div class="stat"><strong>∞</strong><small>NEW POSSIBILITIES</small></div>
+ <div class="stat"><strong>100%</strong><small>PASSION FOR DESIGN</small></div>
 </section>
 
 <section class="contact reveal" id="contact">
-  <div class="label">05 — YOUR NEXT CHAPTER</div>
-  <h2>Let's create<br><em>something iconic.</em></h2>
-  <p>Every great project starts with a conversation.</p>
-  <a href="https://wa.me/212750153265?text=Hello%20HAMZA%20TECH%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn">CONTACT ON WHATSAPP ↗</a>
+ <div class="label">05 — YOUR NEXT CHAPTER</div>
+ <h2>Let's create<br><em>something iconic.</em></h2>
+ <p>Every great project starts with a conversation.</p>
+ <a href="https://wa.me/212750153265?text=Hello%20HAMZA%20TECH%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn">CONTACT ON WHATSAPP ↗</a>
 </section>
 
 <footer>
-  <a href="#home" class="logo">HAMZA<span>.</span>TECH</a>
-  <p>© <span id="year"></span> HAMZA TECH. ALL RIGHTS RESERVED.</p>
-  <a href="#home">BACK TO TOP ↑</a>
+ <a href="#home" class="logo">HAMZA<span>.</span>TECH</a>
+ <p>© <span id="year"></span> HAMZA TECH. ALL RIGHTS RESERVED.</p>
+ <a href="#home">BACK TO TOP ↑</a>
 </footer>
 
+<button class="top-button" id="topButton" aria-label="Back to top">↑</button>
+
 <a class="whatsapp" href="https://wa.me/212750153265?text=Hello%20HAMZA%20TECH" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-<svg viewBox="0 0 32 32"><path d="M16 3C8.9 3 3.1 8.7 3.1 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.5 6.1 1.5h.1c7.1 0 12.9-5.8 12.9-12.9 0-3.4-1.3-6.6-3.8-9.1C22.8 4.3 19.6 3 16 3zm0 23.5c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4a10.5 10.5 0 1 1 9 4.9zm5.8-7.9c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.5-.3z"/></svg>
+ <svg viewBox="0 0 32 32"><path d="M16 3C8.9 3 3.1 8.7 3.1 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.5 6.1 1.5h.1c7.1 0 12.9-5.8 12.9-12.9 0-3.4-1.3-6.6-3.8-9.1C22.8 4.3 19.6 3 16 3zm0 23.5c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4a10.5 10.5 0 1 1 9 4.9zm5.8-7.9c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.5-.3z"/></svg>
 </a>
 
 <!-- FULL PAGE PROJECT VIEW -->
 <div class="project-page" id="projectPage">
-  <div class="project-nav">
-    <div class="demo-brand">HAMZA<span>.</span>TECH</div>
-    <button class="back-btn" id="backButton">← BACK TO HAMZA TECH</button>
-  </div>
-  <div id="projectContent"></div>
+ <div class="project-nav">
+  <div class="demo-brand">HAMZA<span>.</span>TECH</div>
+  <button class="back-btn" id="backButton">← BACK TO HAMZA TECH</button>
+ </div>
+ <div id="projectContent"></div>
 </div>
 
 <script>
-// LOADER
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),800));
+/* LOADER */
+window.addEventListener('load',()=>{
+ setTimeout(()=>document.getElementById('loader').classList.add('hide'),700);
+});
+setTimeout(()=>document.getElementById('loader').classList.add('hide'),3500);
 
-// MOBILE MENU
+/* V10 SCROLL EFFECTS */
+const progress=document.getElementById('progress');
+const navbar=document.getElementById('navbar');
+const topButton=document.getElementById('topButton');
+
+function updateScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const percent=max>0?(scrollY/max)*100:0;
+ progress.style.width=percent+'%';
+ navbar.classList.toggle('scrolled',scrollY>40);
+ topButton.classList.toggle('show',scrollY>500);
+}
+window.addEventListener('scroll',updateScroll,{passive:true});
+updateScroll();
+
+topButton.addEventListener('click',()=>{
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* MOBILE MENU */
 const menu=document.getElementById('menu');
 const navLinks=document.getElementById('navLinks');
-menu.addEventListener('click',()=>{
-  navLinks.classList.toggle('open');
-  menu.textContent=navLinks.classList.contains('open')?'✕':'☰';
-});
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
-  navLinks.classList.remove('open');menu.textContent='☰';
-}));
 
-// REVEAL
+function closeMenu(){
+ navLinks.classList.remove('open');
+ menu.textContent='☰';
+ menu.setAttribute('aria-expanded','false');
+}
+menu.addEventListener('click',()=>{
+ const opened=navLinks.classList.toggle('open');
+ menu.textContent=opened?'✕':'☰';
+ menu.setAttribute('aria-expanded',String(opened));
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+ a.addEventListener('click',closeMenu);
+});
+
+/* REVEAL ANIMATION */
 const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
-  });
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-// PARTICLES
+/* PARTICLES */
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
 let particles=[],width=0,height=0;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function resizeCanvas(){
-  const dpr=Math.min(devicePixelRatio||1,2);
-  width=innerWidth;height=innerHeight;
-  canvas.width=width*dpr;canvas.height=height*dpr;
-  canvas.style.width=width+'px';canvas.style.height=height+'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+ const dpr=Math.min(devicePixelRatio||1,2);
+ width=innerWidth;
+ height=innerHeight;
+ canvas.width=width*dpr;
+ canvas.height=height*dpr;
+ canvas.style.width=width+'px';
+ canvas.style.height=height+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-resizeCanvas();addEventListener('resize',resizeCanvas);
-for(let i=0;i<(innerWidth<700?35:75);i++){
-  particles.push({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.6+.4,s:Math.random()*.35+.1,a:Math.random()*.55+.15});
-}
-function animateParticles(){
-  ctx.clearRect(0,0,width,height);
-  particles.forEach(p=>{
-    p.y-=p.s;if(p.y<0){p.y=height;p.x=Math.random()*width}
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(214,180,119,${p.a})`;ctx.fill();
+function createParticles(){
+ particles=[];
+ const count=innerWidth<700?25:65;
+ for(let i=0;i<count;i++){
+  particles.push({
+   x:Math.random()*width,
+   y:Math.random()*height,
+   r:Math.random()*1.5+.4,
+   s:Math.random()*.35+.1,
+   a:Math.random()*.5+.15
   });
-  requestAnimationFrame(animateParticles);
+ }
+}
+resizeCanvas();
+createParticles();
+addEventListener('resize',()=>{
+ resizeCanvas();
+ createParticles();
+});
+
+function animateParticles(){
+ ctx.clearRect(0,0,width,height);
+ particles.forEach(p=>{
+  p.y-=p.s;
+  if(p.y<0){p.y=height;p.x=Math.random()*width}
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(214,180,119,${p.a})`;
+  ctx.fill();
+ });
+ if(!reduceMotion)requestAnimationFrame(animateParticles);
 }
 animateParticles();
 
-// AMBIENT LIGHT
-if(matchMedia('(pointer:fine)').matches){
-  document.addEventListener('mousemove',e=>{
-    const ambient=document.getElementById('ambient');
-    ambient.style.left=e.clientX+'px';ambient.style.top=e.clientY+'px';
-  });
+/* AMBIENT LIGHT */
+if(matchMedia('(pointer:fine)').matches&&!reduceMotion){
+ document.addEventListener('mousemove',e=>{
+  const ambient=document.getElementById('ambient');
+  ambient.style.left=e.clientX+'px';
+  ambient.style.top=e.clientY+'px';
+ });
 }
 
-// PROJECT CONTENT
+/* V10 3D TILT */
+if(matchMedia('(pointer:fine)').matches&&!reduceMotion){
+ document.querySelectorAll('.service,.project').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+   const rect=card.getBoundingClientRect();
+   const x=(e.clientX-rect.left)/rect.width;
+   const y=(e.clientY-rect.top)/rect.height;
+   const rotateY=(x-.5)*7;
+   const rotateX=(.5-y)*7;
+   card.style.transform=`perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+   card.style.transform='';
+  });
+ });
+}
+
+/* V10 HERO PARALLAX */
+if(matchMedia('(pointer:fine)').matches&&!reduceMotion){
+ const hero=document.querySelector('.hero');
+ const heroBg=document.getElementById('heroBg');
+ hero.addEventListener('mousemove',e=>{
+  const rect=hero.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width-.5;
+  const y=(e.clientY-rect.top)/rect.height-.5;
+  heroBg.style.transform=`scale(1.06) translate(${x*-10}px,${y*-10}px)`;
+ });
+ hero.addEventListener('mouseleave',()=>{
+  heroBg.style.transform='';
+ });
+}
+
+/* PROJECT CONTENT */
 const projects={
 fashion:{
-name:'Maison Luxe',
-kicker:'FASHION / LUXURY COLLECTION',
-title:'Elegance is <em>eternal.</em>',
-text:'Discover a refined world of timeless fashion. Carefully selected pieces, beautiful details and a modern expression of luxury.',
-image:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=90',
-sectionTitle:'The art of <em>elegance.</em>',
-sectionText:'A luxury fashion concept built around a clean shopping experience, editorial photography and timeless visual identity.',
-cards:[['01 / COLLECTION','New Arrivals','Explore a considered selection of modern essentials.'],['02 / DESIGN','The Details','Minimal forms. Premium materials. Timeless style.'],['03 / EXPERIENCE','Our Philosophy','Luxury is found in every detail.']]
+ name:'Maison Luxe',
+ kicker:'FASHION / LUXURY COLLECTION',
+ title:'Elegance is <em>eternal.</em>',
+ text:'Discover a refined world of timeless fashion. Carefully selected pieces, beautiful details and a modern expression of luxury.',
+ image:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=90',
+ sectionTitle:'The art of <em>elegance.</em>',
+ sectionText:'A luxury fashion concept built around a clean shopping experience, editorial photography and timeless visual identity.',
+ cards:[
+  ['01 / COLLECTION','New Arrivals','Explore a considered selection of modern essentials.'],
+  ['02 / DESIGN','The Details','Minimal forms. Premium materials. Timeless style.'],
+  ['03 / EXPERIENCE','Our Philosophy','Luxury is found in every detail.']
+ ]
 },
 cafe:{
-name:'Atelier Café',
-kicker:'COFFEE / HOSPITALITY',
-title:'Slow mornings.<br><em>Beautiful coffee.</em>',
-text:'A place where every detail matters. Discover carefully crafted coffee, warm spaces and moments worth remembering.',
-image:'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2000&q=90',
-sectionTitle:'Made for <em>moments.</em>',
-sectionText:'A modern café concept with an elegant menu presentation, inviting atmosphere and a simple customer experience.',
-cards:[['01 / COFFEE','Signature Coffee','Discover the taste of carefully prepared coffee.'],['02 / MENU','Fresh Selection','A selection of drinks and treats for every moment.'],['03 / SPACE','Our Café','A warm atmosphere designed to make you stay.']]
+ name:'Atelier Café',
+ kicker:'COFFEE / HOSPITALITY',
+ title:'Slow mornings.<br><em>Beautiful coffee.</em>',
+ text:'A place where every detail matters. Discover carefully crafted coffee, warm spaces and moments worth remembering.',
+ image:'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2000&q=90',
+ sectionTitle:'Made for <em>moments.</em>',
+ sectionText:'A modern café concept with an elegant menu presentation, inviting atmosphere and a simple customer experience.',
+ cards:[
+  ['01 / COFFEE','Signature Coffee','Discover the taste of carefully prepared coffee.'],
+  ['02 / MENU','Fresh Selection','A selection of drinks and treats for every moment.'],
+  ['03 / SPACE','Our Café','A warm atmosphere designed to make you stay.']
+ ]
 },
 interior:{
-name:'Forma Living',
-kicker:'ARCHITECTURE / INTERIOR',
-title:'Spaces with <em>soul.</em>',
-text:'Thoughtful spaces. Natural materials. Timeless architecture. Discover a different approach to contemporary living.',
-image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90',
-sectionTitle:'Designed to <em>inspire.</em>',
-sectionText:'An interior design portfolio concept focused on architectural photography, refined spaces and thoughtful composition.',
-cards:[['01 / INTERIORS','Living Spaces','Balanced rooms with character and warmth.'],['02 / ARCHITECTURE','Pure Forms','Modern architecture with timeless proportions.'],['03 / DETAILS','The Finishing Touch','Every detail contributes to the whole.']]
+ name:'Forma Living',
+ kicker:'ARCHITECTURE / INTERIOR',
+ title:'Spaces with <em>soul.</em>',
+ text:'Thoughtful spaces. Natural materials. Timeless architecture. Discover a different approach to contemporary living.',
+ image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90',
+ sectionTitle:'Designed to <em>inspire.</em>',
+ sectionText:'An interior design portfolio concept focused on architectural photography, refined spaces and thoughtful composition.',
+ cards:[
+  ['01 / INTERIORS','Living Spaces','Balanced rooms with character and warmth.'],
+  ['02 / ARCHITECTURE','Pure Forms','Modern architecture with timeless proportions.'],
+  ['03 / DETAILS','The Finishing Touch','Every detail contributes to the whole.']
+ ]
 },
 studio:{
-name:'Nova Studio',
-kicker:'CREATIVE / DIGITAL STUDIO',
-title:'Ideas into <em>impact.</em>',
-text:'We build identities, digital experiences and creative worlds for ambitious ideas ready to move forward.',
-image:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90',
-sectionTitle:'Think beyond <em>ordinary.</em>',
-sectionText:'A creative agency concept that combines strategy, visual identity and digital development in one clear experience.',
-cards:[['01 / STRATEGY','Creative Direction','Clear ideas built around meaningful goals.'],['02 / DESIGN','Visual Identity','Distinctive design systems with personality.'],['03 / DIGITAL','Web Experiences','Modern digital spaces made to connect.']]
+ name:'Nova Studio',
+ kicker:'CREATIVE / DIGITAL STUDIO',
+ title:'Ideas into <em>impact.</em>',
+ text:'We build identities, digital experiences and creative worlds for ambitious ideas ready to move forward.',
+ image:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90',
+ sectionTitle:'Think beyond <em>ordinary.</em>',
+ sectionText:'A creative agency concept that combines strategy, visual identity and digital development in one clear experience.',
+ cards:[
+  ['01 / STRATEGY','Creative Direction','Clear ideas built around meaningful goals.'],
+  ['02 / DESIGN','Visual Identity','Distinctive design systems with personality.'],
+  ['03 / DIGITAL','Web Experiences','Modern digital spaces made to connect.']
+ ]
 }
 };
 
@@ -424,58 +603,78 @@ const projectPage=document.getElementById('projectPage');
 const projectContent=document.getElementById('projectContent');
 
 function openProject(key){
-  const p=projects[key];
-  if(!p)return;
-  projectContent.innerHTML=`
-    <header class="demo-hero" style="background-image:url('${p.image}')">
-      <div class="demo-hero-content">
-        <div class="demo-kicker">${p.kicker}</div>
-        <h1>${p.title}</h1>
-        <p>${p.text}</p>
-      </div>
-    </header>
-    <section class="demo-section">
-      <div class="label">THE EXPERIENCE / ${p.name.toUpperCase()}</div>
-      <h2>${p.sectionTitle}</h2>
-      <p>${p.sectionText}</p>
-      <div class="demo-columns">
-        ${p.cards.map(c=>`<article class="demo-card"><small>${c[0]}</small><h3>${c[1]}</h3><p>${c[2]}</p></article>`).join('')}
-      </div>
-    </section>
-    <section class="demo-section demo-cta">
-      <div class="label">A CONCEPT BY HAMZA TECH</div>
-      <h2>Every idea has a <em>story.</em></h2>
-      <p>This is a demonstration website concept. It is not a live shop, booking service or client website.</p>
-      <br><br><button class="back-btn" onclick="closeProject()">← BACK TO HAMZA TECH</button>
-    </section>
-    <footer class="demo-footer"><span>${p.name.toUpperCase()} — CONCEPT WEBSITE</span><span>DESIGNED BY HAMZA TECH</span></footer>
-  `;
-  projectPage.classList.add('active');
-  projectPage.scrollTop=0;
-  document.body.style.overflow='hidden';
-  history.pushState({project:key},'',`#project-${key}`);
+ const p=projects[key];
+ if(!p)return;
+
+ projectContent.innerHTML=`
+  <header class="demo-hero" style="background-image:url('${p.image}')">
+   <div class="demo-hero-content">
+    <div class="demo-kicker">${p.kicker}</div>
+    <h1>${p.title}</h1>
+    <p>${p.text}</p>
+   </div>
+  </header>
+  <section class="demo-section">
+   <div class="label">THE EXPERIENCE / ${p.name.toUpperCase()}</div>
+   <h2>${p.sectionTitle}</h2>
+   <p>${p.sectionText}</p>
+   <div class="demo-columns">
+    ${p.cards.map(c=>`
+     <article class="demo-card">
+      <small>${c[0]}</small>
+      <h3>${c[1]}</h3>
+      <p>${c[2]}</p>
+     </article>
+    `).join('')}
+   </div>
+  </section>
+  <section class="demo-section demo-cta">
+   <div class="label">A CONCEPT BY HAMZA TECH</div>
+   <h2>Every idea has a <em>story.</em></h2>
+   <p>This is a demonstration website concept. It is not a live shop, booking service or client website.</p>
+   <br><br>
+   <button class="back-btn" onclick="closeProject()">← BACK TO HAMZA TECH</button>
+  </section>
+  <footer class="demo-footer">
+   <span>${p.name.toUpperCase()} — CONCEPT WEBSITE</span>
+   <span>DESIGNED BY HAMZA TECH</span>
+  </footer>
+ `;
+
+ projectPage.classList.add('active');
+ document.body.classList.add('locked');
+ projectPage.scrollTop=0;
+ history.pushState({project:key},'',`#project-${key}`);
 }
 
 function closeProject(){
-  projectPage.classList.remove('active');
-  document.body.style.overflow='';
-  if(location.hash.startsWith('#project-')){
-    history.replaceState({},'',location.pathname+location.search);
-  }
+ if(!projectPage.classList.contains('active'))return;
+ projectPage.classList.remove('active');
+ document.body.classList.remove('locked');
+ if(location.hash.startsWith('#project-')){
+  history.replaceState({},'',location.pathname+location.search);
+ }
 }
+
 document.querySelectorAll('[data-project]').forEach(button=>{
-  button.addEventListener('click',()=>openProject(button.dataset.project));
-});
-document.getElementById('backButton').addEventListener('click',closeProject);
-window.addEventListener('popstate',()=>{
-  projectPage.classList.remove('active');
-  document.body.style.overflow='';
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&projectPage.classList.contains('active'))closeProject();
+ button.addEventListener('click',()=>openProject(button.dataset.project));
 });
 
-// CURRENT YEAR
+document.getElementById('backButton').addEventListener('click',closeProject);
+
+window.addEventListener('popstate',()=>{
+ projectPage.classList.remove('active');
+ document.body.classList.remove('locked');
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(projectPage.classList.contains('active'))closeProject();
+  closeMenu();
+ }
+});
+
+/* CURRENT YEAR */
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>

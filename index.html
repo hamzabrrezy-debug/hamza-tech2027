@@ -17,17 +17,17 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-button{font:inherit}
+button{font:inherit;cursor:pointer}
 ::selection{background:var(--gold);color:#000}
 
 /* LOADER */
-.loader{position:fixed;inset:0;z-index:99999;background:#080808;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+.loader{position:fixed;inset:0;z-index:99999;background:#080808;display:grid;place-items:center;transition:.8s}
 .loader.hide{opacity:0;visibility:hidden}
 .loader-content{text-align:center}
 .loader-logo{font-size:25px;letter-spacing:8px;animation:pulse 1.2s infinite alternate}
-.loader-logo span{color:var(--gold)}
+.loader-logo span,.logo span{color:var(--gold)}
 .loader-line{width:160px;height:2px;background:#292929;margin:25px auto;overflow:hidden}
-.loader-line:after{content:"";display:block;height:100%;width:100%;background:var(--gold);animation:loading 1.6s ease}
+.loader-line:after{content:"";display:block;height:100%;background:var(--gold);animation:loading 1.6s ease}
 @keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 @keyframes pulse{to{opacity:.4}}
 
@@ -36,14 +36,13 @@ button{font:inherit}
 .ambient{position:fixed;width:450px;height:450px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#d6b47717,transparent 70%);z-index:0;transform:translate(-50%,-50%);left:50%;top:50%}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;z-index:1000;background:#080808c9;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff12}
+nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;z-index:1000;background:#080808d9;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff12}
 .logo{font-size:20px;font-weight:700;letter-spacing:3px}
-.logo span{color:var(--gold)}
 .nav-links{display:flex;align-items:center;gap:30px}
 .nav-links a{color:#aaa;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
 .nav-links a:hover{color:var(--gold)}
 .nav-cta{border:1px solid var(--gold);padding:13px 20px;color:var(--gold)!important}
-.menu{display:none;background:none;border:0;color:white;font-size:26px;cursor:pointer}
+.menu{display:none;background:none;border:0;color:white;font-size:26px}
 
 /* HERO */
 .hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:130px 10%;overflow:hidden;perspective:1200px}
@@ -52,7 +51,7 @@ nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex
 .hero-content{max-width:850px;position:relative;z-index:3;transform-style:preserve-3d}
 .eyebrow{color:var(--gold);font-size:10px;letter-spacing:6px;margin-bottom:30px}
 .hero h1{font:500 clamp(65px,10vw,140px)/.95 'Playfair Display',serif;letter-spacing:-4px}
-.hero h1 em{color:var(--gold)}
+.hero h1 em,.heading em,.contact h2 em{color:var(--gold)}
 .hero-desc{max-width:470px;color:#bbb;font-size:14px;line-height:2;margin:35px 0}
 .buttons{display:flex;gap:15px;flex-wrap:wrap}
 .btn{display:inline-block;padding:17px 28px;background:var(--gold);color:#111;font-size:10px;letter-spacing:2px;border:1px solid var(--gold);transition:.4s}
@@ -63,7 +62,7 @@ nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex
 .scene{position:absolute;right:7%;top:50%;width:390px;height:390px;transform:translateY(-50%);display:grid;place-items:center;perspective:1000px;z-index:2;pointer-events:none}
 .orbital{width:270px;height:270px;position:relative;transform-style:preserve-3d;animation:orbit 16s linear infinite}
 .sphere{position:absolute;inset:35px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff2ce 0%,#d6b477 9%,#795a2e 28%,#241b11 58%,#080808 75%);box-shadow:inset -20px -20px 45px #000,inset 10px 10px 30px #fff2,0 0 70px #d6b47755;animation:breathe 5s ease-in-out infinite alternate}
-.ring{position:absolute;inset:5px 0;border:1px solid #d6b477aa;border-radius:50%;transform:rotateX(70deg) rotateY(20deg);box-shadow:0 0 18px #d6b47722}
+.ring{position:absolute;inset:5px 0;border:1px solid #d6b477aa;border-radius:50%;transform:rotateX(70deg) rotateY(20deg)}
 .ring.two{transform:rotateY(70deg) rotateX(25deg);border-color:#f4e1b477;animation:ringMove 9s linear infinite}
 .ring.three{inset:-25px;transform:rotateX(80deg) rotateZ(45deg);border-style:dashed;border-color:#d6b47755}
 .core-light{position:absolute;width:12px;height:12px;top:40px;right:30px;border-radius:50%;background:#fff2ca;box-shadow:0 0 25px 8px #d6b477aa}
@@ -76,7 +75,6 @@ nav{position:fixed;top:0;left:0;width:100%;height:82px;padding:0 8%;display:flex
 section{padding:120px 9%;position:relative;z-index:1}
 .label{color:var(--gold);font-size:10px;letter-spacing:5px;margin-bottom:25px}
 .heading{font:500 clamp(42px,6vw,78px)/1.1 'Playfair Display',serif}
-.heading em{color:var(--gold)}
 .description{color:var(--muted);font-size:14px;line-height:2}
 
 /* INTRO */
@@ -91,7 +89,7 @@ section{padding:120px 9%;position:relative;z-index:1}
 /* SERVICES */
 .services{background:#11100e}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
-.service{min-height:300px;padding:40px 30px;border:1px solid #ffffff1c;position:relative;overflow:hidden;transform-style:preserve-3d;transition:border .4s,background .4s}
+.service{min-height:300px;padding:40px 30px;border:1px solid #ffffff1c;position:relative;overflow:hidden;transition:.4s}
 .service:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-85px;bottom:-85px;background:#d6b47716;transition:.5s}
 .service:hover:before{transform:scale(2.2)}
 .service:hover{border-color:var(--gold);background:#ffffff08}
@@ -102,13 +100,19 @@ section{padding:120px 9%;position:relative;z-index:1}
 
 /* PROJECTS */
 .project-heading{display:flex;justify-content:space-between;align-items:end;gap:25px}
-.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 25px;margin-top:60px}
-.project-image{height:410px;overflow:hidden;position:relative;background:#222}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px 25px;margin-top:60px}
+.project{min-width:0}
+.project-image{height:410px;overflow:hidden;position:relative;background:#17140f;border:1px solid #ffffff17}
 .project-image img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
-.project:hover img{transform:scale(1.1)}
-.project-info{display:flex;justify-content:space-between;align-items:center;padding:23px 0}
+.project:hover .project-image img{transform:scale(1.09)}
+.project-image:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0008);pointer-events:none}
+.project-info{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:23px 0 12px}
 .project-info h3{font:26px 'Playfair Display',serif}
 .project-info span{color:var(--gold);font-size:10px;letter-spacing:2px}
+.project-desc{font-size:12px;color:#999;line-height:1.8;margin-bottom:18px}
+.demo-btn{display:inline-flex;align-items:center;gap:12px;border:1px solid #d6b47788;color:var(--gold);background:transparent;padding:13px 19px;font-size:10px;letter-spacing:2px;transition:.3s}
+.demo-btn:hover{background:var(--gold);color:#080808;transform:translateY(-3px)}
+.demo-note{color:#777;font-size:10px;letter-spacing:1px;margin-top:40px;text-align:center}
 
 /* ABOUT */
 .about{background:#1b1813;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
@@ -127,13 +131,12 @@ section{padding:120px 9%;position:relative;z-index:1}
 /* CONTACT */
 .contact{text-align:center;padding:150px 7%}
 .contact h2{font:500 clamp(50px,9vw,105px)/1.05 'Playfair Display',serif;margin-bottom:30px}
-.contact h2 em{color:var(--gold)}
 .contact p{color:#999;margin-bottom:35px}
 
 /* FOOTER */
 footer{position:relative;z-index:1;padding:40px 8%;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#999;font-size:10px;letter-spacing:2px}
 
-/* ANIMATION */
+/* REVEAL */
 .reveal{opacity:0;transform:translateY(45px);transition:opacity .9s,transform .9s}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .delay1{transition-delay:.15s}
@@ -144,10 +147,28 @@ footer{position:relative;z-index:1;padding:40px 8%;border-top:1px solid #ffffff2
 .whatsapp:hover{transform:scale(1.12)}
 .whatsapp svg{width:29px;height:29px;fill:white}
 
+/* DEMO MODAL */
+.demo-modal{position:fixed;inset:0;z-index:5000;background:#000e;backdrop-filter:blur(15px);display:none;align-items:center;justify-content:center;padding:20px}
+.demo-modal.open{display:flex}
+.demo-window{width:min(850px,100%);max-height:90vh;overflow:auto;background:#10100e;border:1px solid #d6b47788;box-shadow:0 20px 100px #000;padding:35px;position:relative;animation:modalIn .35s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+.demo-close{position:absolute;top:15px;right:18px;background:none;border:0;color:#fff;font-size:27px}
+.demo-top{color:var(--gold);font-size:10px;letter-spacing:4px;margin-bottom:25px}
+.demo-preview{min-height:330px;padding:45px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#242019,#090909);border:1px solid #ffffff17;position:relative;overflow:hidden}
+.demo-preview:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#d6b47716;filter:blur(5px)}
+.demo-preview>*{position:relative}
+.demo-preview h2{font:clamp(35px,7vw,65px) 'Playfair Display',serif;margin:15px 0}
+.demo-preview h2 em{color:var(--gold)}
+.demo-preview p{max-width:470px;color:#bbb;font-size:13px;line-height:2}
+.demo-kicker{color:var(--gold);font-size:10px;letter-spacing:4px}
+.demo-preview .demo-action{margin-top:25px;padding:13px 22px;border:1px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:2px}
+.demo-bottom{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.demo-bottom p{color:#999;font-size:11px;line-height:1.8}
+.demo-bottom button{border:1px solid #ffffff33;background:transparent;color:#eee;padding:12px 18px;font-size:10px;letter-spacing:1px}
+.demo-bottom button:hover{border-color:var(--gold);color:var(--gold)}
+
 /* RESPONSIVE */
-@media(max-width:1000px){
-.scene{right:-50px;transform:translateY(-50%) scale(.8);opacity:.7}
-}
+@media(max-width:1000px){.scene{right:-50px;transform:translateY(-50%) scale(.8);opacity:.7}}
 @media(max-width:850px){
 nav{height:75px;padding:0 6%}
 .menu{display:block}
@@ -167,6 +188,8 @@ section{padding:85px 7%}
 .stats{grid-template-columns:1fr}
 .stat{border-right:0;border-bottom:1px solid #ffffff20}
 footer{flex-direction:column;text-align:center}
+.demo-window{padding:25px 18px}
+.demo-preview{min-height:300px;padding:30px 15px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -202,14 +225,11 @@ footer{flex-direction:column;text-align:center}
   <div class="hero-bg"></div>
   <div class="scene" aria-hidden="true">
     <div class="orbital">
-      <div class="sphere"></div>
-      <div class="ring"></div>
-      <div class="ring two"></div>
-      <div class="ring three"></div>
+      <div class="sphere"></div><div class="ring"></div>
+      <div class="ring two"></div><div class="ring three"></div>
       <div class="core-light"></div>
     </div>
   </div>
-
   <div class="hero-content" id="heroContent">
     <div class="eyebrow">INDEPENDENT DIGITAL STUDIO — 2026</div>
     <h1>Beyond<br><em>Digital.</em><br>Beyond Limits.</h1>
@@ -219,7 +239,6 @@ footer{flex-direction:column;text-align:center}
       <a href="#about" class="btn btn-outline">OUR PHILOSOPHY</a>
     </div>
   </div>
-
   <div class="hero-bottom">
     <span>HAMZA TECH — CREATIVE STUDIO</span>
     <span>SCROLL TO EXPLORE ↓</span>
@@ -249,20 +268,17 @@ footer{flex-direction:column;text-align:center}
   </div>
   <div class="service-grid">
     <article class="service reveal">
-      <span class="service-number">↗</span>
-      <small>01 / CREATIVE</small>
+      <span class="service-number">↗</span><small>01 / CREATIVE</small>
       <h3>Digital Design</h3>
       <p>Premium interfaces, beautiful visual systems and distinctive digital identities.</p>
     </article>
     <article class="service reveal delay1">
-      <span class="service-number">↗</span>
-      <small>02 / DEVELOPMENT</small>
+      <span class="service-number">↗</span><small>02 / DEVELOPMENT</small>
       <h3>Web Development</h3>
       <p>Modern responsive websites with performance, simplicity and precision.</p>
     </article>
     <article class="service reveal delay2">
-      <span class="service-number">↗</span>
-      <small>03 / MOTION</small>
+      <span class="service-number">↗</span><small>03 / MOTION</small>
       <h3>Motion & 3D</h3>
       <p>Immersive interactions, animated elements and engaging visual experiences.</p>
     </article>
@@ -272,38 +288,50 @@ footer{flex-direction:column;text-align:center}
 <section id="work">
   <div class="project-heading reveal">
     <div>
-      <div class="label">03 — SELECTED PROJECTS</div>
+      <div class="label">03 — SELECTED CONCEPTS</div>
       <h2 class="heading">A world of <em>possibilities.</em></h2>
     </div>
-    <p class="description">Creative concepts. Timeless experiences.</p>
+    <p class="description">Four creative directions. One digital vision.</p>
   </div>
 
   <div class="project-grid">
     <article class="project reveal">
       <div class="project-image">
-        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Luxury fashion" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Luxury fashion concept" loading="lazy">
       </div>
-      <div class="project-info"><h3>Luxury Experience</h3><span>01 / DESIGN</span></div>
+      <div class="project-info"><h3>Maison Luxe</h3><span>01 / FASHION</span></div>
+      <p class="project-desc">A refined digital storefront concept for a luxury fashion house.</p>
+      <button class="demo-btn" data-demo="fashion">VIEW DEMO <span>↗</span></button>
     </article>
+
     <article class="project reveal delay1">
       <div class="project-image">
-        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85" alt="Modern cafe" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85" alt="Modern cafe concept" loading="lazy">
       </div>
-      <div class="project-info"><h3>Modern Lifestyle</h3><span>02 / BRANDING</span></div>
+      <div class="project-info"><h3>Atelier Café</h3><span>02 / HOSPITALITY</span></div>
+      <p class="project-desc">A warm and modern website concept for a premium coffee destination.</p>
+      <button class="demo-btn" data-demo="cafe">VIEW DEMO <span>↗</span></button>
     </article>
+
     <article class="project reveal">
       <div class="project-image">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Luxury interior" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Luxury interior concept" loading="lazy">
       </div>
-      <div class="project-info"><h3>Architecture</h3><span>03 / VISUALS</span></div>
+      <div class="project-info"><h3>Forma Living</h3><span>03 / INTERIOR</span></div>
+      <p class="project-desc">An elegant portfolio concept for architecture and interior design.</p>
+      <button class="demo-btn" data-demo="interior">VIEW DEMO <span>↗</span></button>
     </article>
+
     <article class="project reveal delay1">
       <div class="project-image">
-        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" alt="Creative workspace" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" alt="Creative workspace concept" loading="lazy">
       </div>
-      <div class="project-info"><h3>Creative Space</h3><span>04 / CONCEPT</span></div>
+      <div class="project-info"><h3>Nova Studio</h3><span>04 / CREATIVE</span></div>
+      <p class="project-desc">A bold digital identity concept for a modern creative agency.</p>
+      <button class="demo-btn" data-demo="studio">VIEW DEMO <span>↗</span></button>
     </article>
   </div>
+  <p class="demo-note">PERSONAL CONCEPT PROJECTS — DEMONSTRATION DESIGNS, NOT CLIENT WORK.</p>
 </section>
 
 <section class="about">
@@ -343,12 +371,28 @@ footer{flex-direction:column;text-align:center}
 </svg>
 </a>
 
+<!-- PROJECT DEMO WINDOW -->
+<div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+  <div class="demo-window">
+    <button class="demo-close" id="closeDemo" aria-label="Close demo">×</button>
+    <div class="demo-top">HAMZA TECH / CONCEPT PREVIEW</div>
+    <div class="demo-preview" id="demoPreview">
+      <div class="demo-kicker" id="demoKicker">DIGITAL EXPERIENCE</div>
+      <h2 id="demoTitle">Maison <em>Luxe.</em></h2>
+      <p id="demoText">A new digital experience.</p>
+      <span class="demo-action" id="demoAction">DISCOVER MORE ↗</span>
+    </div>
+    <div class="demo-bottom">
+      <p id="demoDescription">Concept demonstration by HAMZA TECH.</p>
+      <button id="closeDemoBottom">CLOSE PREVIEW</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // LOADER
 window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.getElementById('loader').classList.add('hide');
-  },900);
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),900);
 });
 
 // MOBILE MENU
@@ -386,12 +430,10 @@ if(finePointer){
     const y=(e.clientY-r.top)/r.height-.5;
     hero.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`;
   });
-  document.querySelector('.hero').addEventListener('mouseleave',()=>{
-    hero.style.transform='none';
-  });
+  document.querySelector('.hero').addEventListener('mouseleave',()=>hero.style.transform='none');
 }
 
-// SERVICE CARD 3D
+// SERVICE CARD TILT
 document.querySelectorAll('.service').forEach(card=>{
   card.addEventListener('mousemove',e=>{
     if(!finePointer)return;
@@ -400,14 +442,13 @@ document.querySelectorAll('.service').forEach(card=>{
     const y=(e.clientY-r.top)/r.height-.5;
     card.style.transform=`perspective(800px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`;
   });
-  card.addEventListener('mouseleave',()=>{card.style.transform=''});
+  card.addEventListener('mouseleave',()=>card.style.transform='');
 });
 
 // GOLD PARTICLES
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
-let particles=[];
-let width=0,height=0;
+let particles=[],width=0,height=0;
 function resizeCanvas(){
   const dpr=Math.min(window.devicePixelRatio||1,2);
   width=window.innerWidth;height=window.innerHeight;
@@ -419,23 +460,15 @@ resizeCanvas();
 window.addEventListener('resize',resizeCanvas);
 const particleCount=window.innerWidth<700?35:75;
 for(let i=0;i<particleCount;i++){
-  particles.push({
-    x:Math.random()*width,
-    y:Math.random()*height,
-    r:Math.random()*1.6+.4,
-    speed:Math.random()*.35+.1,
-    alpha:Math.random()*.55+.15
-  });
+  particles.push({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.6+.4,speed:Math.random()*.35+.1,alpha:Math.random()*.55+.15});
 }
 function animateParticles(){
   ctx.clearRect(0,0,width,height);
   particles.forEach(p=>{
     p.y-=p.speed;
     if(p.y<0){p.y=height;p.x=Math.random()*width}
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(214,180,119,${p.alpha})`;
-    ctx.fill();
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(214,180,119,${p.alpha})`;ctx.fill();
   });
   requestAnimationFrame(animateParticles);
 }
@@ -460,9 +493,76 @@ if(finePointer){
       const y=(e.clientY-r.top)/r.height-.5;
       img.style.transform=`scale(1.08) translate(${x*-10}px,${y*-10}px)`;
     });
-    box.addEventListener('mouseleave',()=>{img.style.transform=''});
+    box.addEventListener('mouseleave',()=>img.style.transform='');
   });
 }
+
+// PROJECT DEMOS
+const demos={
+  fashion:{
+    kicker:'FASHION / LUXURY COLLECTION',
+    title:'Maison <em>Luxe.</em>',
+    text:'Elegance is not a statement. It is a way of life. Discover a refined world of timeless fashion.',
+    description:'Concept: premium fashion storefront with a luxury editorial visual direction.',
+    action:'EXPLORE COLLECTION'
+  },
+  cafe:{
+    kicker:'COFFEE / HOSPITALITY',
+    title:'Atelier <em>Café.</em>',
+    text:'Slow mornings. Beautiful coffee. A place where every detail matters.',
+    description:'Concept: modern café website with a warm atmosphere and elegant menu direction.',
+    action:'DISCOVER OUR MENU'
+  },
+  interior:{
+    kicker:'ARCHITECTURE / INTERIOR',
+    title:'Forma <em>Living.</em>',
+    text:'Spaces designed around the way you live. Simplicity, balance and timeless beauty.',
+    description:'Concept: architecture and interior portfolio with a minimalist visual identity.',
+    action:'VIEW OUR SPACES'
+  },
+  studio:{
+    kicker:'CREATIVE / DIGITAL STUDIO',
+    title:'Nova <em>Studio.</em>',
+    text:'Ideas become experiences. We build identities for a world that never stands still.',
+    description:'Concept: creative agency landing page with bold typography and modern art direction.',
+    action:'LET’S CREATE'
+  }
+};
+
+const modal=document.getElementById('demoModal');
+const demoTitle=document.getElementById('demoTitle');
+const demoKicker=document.getElementById('demoKicker');
+const demoText=document.getElementById('demoText');
+const demoDescription=document.getElementById('demoDescription');
+const demoAction=document.getElementById('demoAction');
+
+function openDemo(key){
+  const d=demos[key];
+  if(!d)return;
+  demoKicker.textContent=d.kicker;
+  demoTitle.innerHTML=d.title;
+  demoText.textContent=d.text;
+  demoDescription.textContent=d.description;
+  demoAction.textContent=d.action+' ↗';
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('closeDemo').focus();
+}
+function closeDemo(){
+  modal.classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('[data-demo]').forEach(button=>{
+  button.addEventListener('click',()=>openDemo(button.dataset.demo));
+});
+document.getElementById('closeDemo').addEventListener('click',closeDemo);
+document.getElementById('closeDemoBottom').addEventListener('click',closeDemo);
+modal.addEventListener('click',e=>{
+  if(e.target===modal)closeDemo();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeDemo();
+});
 
 // CURRENT YEAR
 document.getElementById('year').textContent=new Date().getFullYear();

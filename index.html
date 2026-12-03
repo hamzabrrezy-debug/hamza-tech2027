@@ -348,6 +348,29 @@ $('#year').textContent=new Date().getFullYear();
   document.querySelectorAll('.hero .btn:not(.btn-outline), .contact .btn:not(.btn-outline)')
     .forEach(b => b.classList.add('star'));
 
+  // 7) خط ذهبي بيترسم فوق خطوات THE PROCESS
+  const lines = gsap.utils.toArray('.process-card').map(card => {
+    card.style.position = 'relative';
+    card.style.borderTopColor = 'transparent';
+    const line = document.createElement('i');
+    line.setAttribute('aria-hidden', 'true');
+    line.style.cssText = 'position:absolute;top:-1px;left:0;right:-15px;height:1px;background:#d6b47770;transform-origin:left';
+    card.append(line);
+    return line;
+  });
+  gsap.from(lines, {
+    scaleX: 0, duration: .7, stagger: .35, ease: 'power1.inOut',
+    scrollTrigger: { trigger: '.process-grid', start: 'top 85%', once: true }
+  });
+
+  // 8) ستارة ناعمة على صور المشاريع
+  gsap.utils.toArray('.project-image').forEach(box => {
+    gsap.fromTo(box, { clipPath: 'inset(0% 0% 100% 0%)' }, {
+      clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath',
+      scrollTrigger: { trigger: box, start: 'top 85%', once: true }
+    });
+  });
+
   addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 })();
 </script>

@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="1F6FIBTY7ggRsnAq_2-5jktRMtqE9yNuVjbJSbLxY3Y" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <meta name="description" content="HAMZA TECH — Independent Digital Studio. Premium websites, digital design and creative experiences.">
@@ -310,9 +309,8 @@ $('#year').textContent=new Date().getFullYear();
   });
   let started = false;
   const start = () => { if (!started) { started = true; title.play(); } };
-  if (document.readyState === 'complete') setTimeout(start, 600);
-  else addEventListener('load', () => setTimeout(start, 800), { once: true });
-  setTimeout(start, 3000);
+  addEventListener('hero:title', start, { once: true });
+  setTimeout(start, 6000); // احتياط إذا ما اشتغلت أنيميشن البداية
 
   // 3) أشعة الضوء بلون الموقع
   const rays = document.createElement('div');
@@ -560,7 +558,7 @@ nav,nav.scrolled{background:linear-gradient(180deg,#ffffff14,#08080899);border-b
     layer.className = 'build';
     layer.setAttribute('aria-hidden', 'true');
     const cursor = document.createElement('i');
-    const step = 380, path = [];
+    const lead = 900, step = 270, path = [], fades = [];
     parts.forEach((el, n) => {
       const box = el.getBoundingClientRect(), t = getComputedStyle(el).transform;
       const shift = el.matches('.reveal') && t !== 'none' ? new DOMMatrix(t).m42 : 0;
@@ -573,18 +571,20 @@ nav,nav.scrolled{background:linear-gradient(180deg,#ffffff14,#08080899);border-b
         { opacity: 1, clipPath: 'inset(0 0 0 0)', offset: .45 },
         { opacity: 1, clipPath: 'inset(0 0 0 0)', offset: .7 },
         { opacity: 0, clipPath: 'inset(0 0 0 0)' }
-      ], { duration: 900, delay: n * step, easing: 'ease-out' });
-      el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity === '0' ? 1 : getComputedStyle(el).opacity }],
-        { duration: 500, delay: n * step + 380, fill: 'backwards' });
+      ], { duration: 900, delay: lead + n * step, easing: 'ease-out' });
+      fades.push(el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity === '0' ? 1 : getComputedStyle(el).opacity }],
+        { duration: 500, delay: lead + n * step + step, fill: 'backwards' }));
+      if (el.matches('h1')) setTimeout(() => dispatchEvent(new Event('hero:title')), lead + n * step + step);
       path.push({ transform: `translate(${r.left}px,${r.top}px)` }, { transform: `translate(${Math.min(r.right, innerWidth - 14)}px,${Math.min(r.bottom, innerHeight - 20)}px)` });
     });
     layer.append(cursor);
     document.body.append(layer);
-    const total = parts.length * step + 600;
-    cursor.animate(path, { duration: total, easing: 'ease-in-out', fill: 'forwards' });
+    const run = parts.length * step + 600, total = lead + run;
+    cursor.animate(path, { duration: run, delay: lead, easing: 'ease-in-out', fill: 'forwards' });
+    cursor.animate([{ opacity: 0 }, { opacity: 0 }], { duration: lead });
     const end = () => layer.remove();
     setTimeout(end, total);
-    addEventListener('scroll', end, { once: true, passive: true });
+    addEventListener('scroll', () => { end(); fades.forEach(a => a.finish()); dispatchEvent(new Event('hero:title')); }, { once: true, passive: true });
   };
   if (!loader || loader.classList.contains('hide')) build();
   else new MutationObserver((_, o) => { if (loader.classList.contains('hide')) { o.disconnect(); build(); } })
@@ -623,5 +623,57 @@ nav,nav.scrolled{background:linear-gradient(180deg,#ffffff14,#08080899);border-b
 .about-image img,.project-image img{border-radius:inherit}
 @media(max-width:760px){:root{--r-card:22px}.nav-links{border-radius:var(--r-card) 0 0 var(--r-card)}}
 </style>
+<style>
+.service,.project,.demo-card,.stat,.faq-item,.about-image{position:relative}
+.service,.project,.demo-card,.stat,.stat:last-child,.faq-item{border:1px solid transparent}
+.service::before,.project::before,.demo-card::before,.stat::before,.faq-item::before,.about-image::before{
+  content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(145deg,#ffffff73,#ffffff14 32%,#ffffff08 62%,#d6b47780);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.about-image::before{inset:0}
+.service::before,.project::before,.demo-card::before{transition:filter .3s}
+.service:hover::before,.project:hover::before,.demo-card:hover::before{filter:brightness(1.6)}
+nav,nav.scrolled{border-bottom-color:#ffffff1a}
+</style>
+<style>
+.expand-frame{position:fixed;z-index:6350;pointer-events:none;border:1px solid #d6b477;box-shadow:0 0 45px #d6b47740}
+</style>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const loader = document.getElementById('loader'), hero = document.getElementById('home'),
+    bg = document.getElementById('heroBg'), dots = document.getElementById('particles');
+  const reveal = () => {
+    if (scrollY > 80 || location.hash.startsWith('#project-')) return;
+    const w = hero.offsetWidth, h = innerHeight, full = hero.offsetHeight;
+    const bw = w * (w < 760 ? .72 : .38), bh = h * .46, x = (w - bw) / 2, y = (h - bh) / 2;
+    const timing = { duration: 1200, delay: 300, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'backwards', id: 'expand' };
+    const frame = document.createElement('div');
+    frame.className = 'expand-frame';
+    frame.setAttribute('aria-hidden', 'true');
+    document.body.append(frame);
+    const runs = [
+      hero.animate([
+        { clipPath: `inset(${y}px ${x}px ${full - y - bh}px ${x}px round 26px)` },
+        { clipPath: 'inset(0px 0px 0px 0px round 0px)' }
+      ], timing),
+      bg.animate([{ scale: 1.28, filter: 'brightness(2.6)' }, { scale: 1, filter: 'brightness(1)' }],
+        { ...timing, duration: 1600 }),
+      dots.animate([{ opacity: 0 }, { opacity: getComputedStyle(dots).opacity }], { ...timing, duration: 1600 }),
+      frame.animate([
+        { left: x + 'px', top: y + 'px', width: bw + 'px', height: bh + 'px', borderRadius: '26px', opacity: 1 },
+        { opacity: 1, offset: .65 },
+        { left: '0px', top: '0px', width: w + 'px', height: h + 'px', borderRadius: '0px', opacity: 0 }
+      ], { ...timing, fill: 'both' })
+    ];
+    runs[3].onfinish = () => frame.remove();
+    addEventListener('scroll', () => runs.forEach(a => a.finish()), { once: true, passive: true });
+  };
+  if (loader.classList.contains('hide')) reveal();
+  else new MutationObserver((_, o) => { if (loader.classList.contains('hide')) { o.disconnect(); reveal(); } })
+    .observe(loader, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html>
